@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InvestApp IA - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <span class="brand-icon">📊</span>
+                <span class="brand-name">InvestApp</span>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <button class="nav-link active" onclick="abrirAba(event, 'aba-vf')" title="Valor Futuro">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+                        <polyline points="16 7 22 7 22 13"></polyline>
+                    </svg>
+                    <span class="nav-text">Valor Futuro (VF)</span>
+                </button>
+
+                <button class="nav-link" onclick="abrirAba(event, 'aba-vp')" title="Valor Presente">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="22 17 13.5 8.5 8.5 13.5 2 7"></polyline>
+                        <polyline points="16 17 22 17 22 11"></polyline>
+                    </svg>
+                    <span class="nav-text">Valor Presente (VP)</span>
+                </button>
+
+                <button class="nav-link" onclick="abrirAba(event, 'aba-imovel')" title="Estimativa de Imóveis">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+                    <span class="nav-text">Imóveis (IA)</span>
+                </button>
+
+                <button class="nav-link" onclick="abrirAba(event, 'aba-resgate')" title="Resgates e Extrato">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                        <line x1="12" y1="10" x2="12" y2="14"></line>
+                        <line x1="10" y1="12" x2="14" y2="12"></line>
+                    </svg>
+                    <span class="nav-text">Resgatar & Extrato</span>
+                </button>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="content-header">
+                <p class="system-status">● Sistema conectado à IA</p>
+            </header>
+
+            <div id="aba-vf" class="tab-content" style="display: block;">
+                <section class="card">
+                    <h2>Cálculo de Valor Futuro (VF)</h2>
+                    <p class="card-description">Projete o crescimento do seu patrimônio com aportes mensais.</p>
+                    <div class="input-grid">
+                        <div class="input-field">
+                            <label>Valor Inicial (R$)</label>
+                            <input type="number" id="vf-inicial" placeholder="Ex: 1000">
+                        </div>
+                        <div class="input-field">
+                            <label>Taxa Mensal (%)</label>
+                            <input type="number" id="vf-taxa" placeholder="Ex: 1">
+                        </div>
+                        <div class="input-field">
+                            <label>Prazo (Meses)</label>
+                            <input type="number" id="vf-prazo" placeholder="Ex: 12">
+                        </div>
+                        <div class="input-field">
+                            <label>Aporte Mensal (R$)</label>
+                            <input type="number" id="vf-aporte" placeholder="Ex: 200">
+                        </div>
+                    </div>
+                    <button class="btn-primary" onclick="calcularVF()">Calcular VF</button>
+                    
+                    <div class="resultado-box">
+                        <p id="vf-formula" class="formula-text"></p>
+                        <p id="vf-resultado" class="resultado-destaque"></p>
+                    </div>
+                </section>
+            </div>
+
+            <div id="aba-vp" class="tab-content">
+                <section class="card">
+                    <h2>Cálculo de Valor Presente (VP)</h2>
+                    <p class="card-description">Descubra o valor real atualizado de um financiamento em parcelas.</p>
+                    <div class="input-grid">
+                        <div class="input-field">
+                            <label>Valor da Parcela (R$)</label>
+                            <input type="number" id="vp-parcela" placeholder="Ex: 1500">
+                        </div>
+                        <div class="input-field">
+                            <label>Taxa Mensal (%)</label>
+                            <input type="number" id="vp-taxa" placeholder="Ex: 1.5">
+                        </div>
+                        <div class="input-field">
+                            <label>Prazo (Meses)</label>
+                            <input type="number" id="vp-prazo" placeholder="Ex: 48">
+                        </div>
+                    </div>
+                    <button class="btn-primary" onclick="calcularVP()">Calcular VP</button>
+                    
+                    <div class="resultado-box">
+                        <p id="vp-formula" class="formula-text"></p>
+                        <p id="vp-resultado" class="resultado-destaque"></p>
+                    </div>
+                </section>
+            </div>
+
+            <div id="aba-imovel" class="tab-content">
+                <section class="card">
+                    <h2>Estimativa de Imóvel (IA)</h2>
+                    <p class="card-description">Cálculo preditivo baseado no m² da região fornecido pelo modelo de IA.</p>
+                    <div class="input-grid">
+                        <div class="input-field">
+                            <label>Área do Imóvel (m²)</label>
+                            <input type="number" id="imovel-area" placeholder="Ex: 75">
+                        </div>
+                        <div class="input-field">
+                            <label>Região Estatística</label>
+                            <input type="text" id="imovel-regiao" placeholder="Ex: Centro">
+                        </div>
+                    </div>
+                    <button class="btn-primary" onclick="estimarImovel()">Estimar Valor por m²</button>
+                    
+                    <div class="resultado-box">
+                        <p id="imovel-msg" class="formula-text"></p>
+                        <p id="imovel-resultado" class="resultado-destaque"></p>
+                    </div>
+                </section>
+            </div>
+
+            <div id="aba-resgate" class="tab-content">
+                <section class="card">
+                    <h2>Resgatar Investimento</h2>
+                    <p class="card-description">Solicite saques totais ou parciais da sua carteira (Saldo simulado: R$ 50.000,00).</p>
+                    <div class="input-inline">
+                        <input type="number" id="resgate-valor" placeholder="Valor do resgate (R$)">
+                        <button class="btn-secondary" onclick="realizarResgate()">Confirmar Resgate</button>
+                    </div>
+                    <p id="resgate-msg" style="text-align: center; font-weight: 500; font-size: 14px; margin-bottom: 25px;"></p>
+
+                    <div class="divider"></div>
+
+                    <h2>Extrato de Resgates no Período</h2>
+                    <p class="card-description" style="margin-bottom: 15px;">Histórico detalhado das movimentações solicitadas.</p>
+                    <button class="btn-secondary" style="width: 100%; margin-bottom: 20px; background: #334155;" onclick="carregarExtrato()">🔄 Sincronizar Extrato</button>
+                    <ul id="lista-extrato" class="lista-moderna"></ul>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function abrirAba(evt, nomeAba) {
+            let conteudos = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < conteudos.length; i++) {
+                conteudos[i].style.display = "none";
+            }
+            let botoes = document.getElementsByClassName("nav-link");
+            for (let i = 0; i < botoes.length; i++) {
+                botoes[i].className = botoes[i].className.replace(" active", "");
+            }
+            document.getElementById(nomeAba).style.display = "block";
+            evt.currentTarget.className += " active";
+        }
+    </script>
+    <script src="app.js"></script>
+    <script src="estatistica.js"></script>
+</body>
+</html>

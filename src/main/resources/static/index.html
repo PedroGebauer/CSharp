@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App de Investimentos IA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>App de Investimentos</h1>
+
+        <section class="card">
+            <h2>Cálculo de Valor Futuro (VF)</h2>
+            <input type="number" id="vf-inicial" placeholder="Valor Inicial (R$)">
+            <input type="number" id="vf-taxa" placeholder="Taxa Mensal (%)">
+            <input type="number" id="vf-prazo" placeholder="Prazo (Meses)">
+            <input type="number" id="vf-aporte" placeholder="Aporte Mensal (R$)">
+            <button onclick="calcularVF()">Calcular VF</button>
+            <p id="vf-formula" style="color: #7f8c8d; font-size: 0.9em; margin-top: 10px;"></p>
+            <p id="vf-resultado" style="font-weight: bold; color: #27ae60; font-size: 1.1em;"></p>
+        </section>
+
+        <section class="card">
+            <h2>Cálculo de Valor Presente (VP)</h2>
+            <input type="number" id="vp-parcela" placeholder="Valor da Parcela (R$)">
+            <input type="number" id="vp-taxa" placeholder="Taxa Mensal (%)">
+            <input type="number" id="vp-prazo" placeholder="Prazo (Meses)">
+            <button onclick="calcularVP()">Calcular VP</button>
+            <p id="vp-formula" style="color: #7f8c8d; font-size: 0.9em; margin-top: 10px;"></p>
+            <p id="vp-resultado" style="font-weight: bold; color: #27ae60; font-size: 1.1em;"></p>
+        </section>
+
+        <section class="card">
+            <h2>Catálogo de Pessoas (CRUD)</h2>
+            <input type="text" id="pessoa-nome" placeholder="Nome da Pessoa">
+            <button onclick="adicionarPessoa()">Adicionar</button>
+            <ul id="lista-pessoas"></ul>
+        </section>
+    </div>
+    <script src="app.js"></script>
+    <script src="estatistica.js"></script>
+</body>
+</html>
